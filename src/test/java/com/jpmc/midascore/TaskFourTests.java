@@ -1,5 +1,6 @@
 package com.jpmc.midascore;
 
+import com.jpmc.midascore.entity.UserRecord;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,6 +32,8 @@ public class TaskFourTests {
             kafkaProducer.send(transactionLine);
         }
         Thread.sleep(2000);
+        UserRecord wilbur = userRepository.findByName("wilbur").orElseThrow();
+        System.out.println("Wilbur's final balance: " + Math.floor(wilbur.getBalance()));
 
 
         logger.info("----------------------------------------------------------");
